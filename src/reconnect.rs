@@ -11,7 +11,8 @@ pub enum ConnectionKind {
 
 impl ConnectionKind {
     pub fn from_serial(serial: &str) -> Self {
-        if serial.contains(':') {
+        // Wireless ADB may report its DNS-SD service name instead of an IP endpoint.
+        if serial.contains(':') || serial.ends_with("._adb-tls-connect._tcp") {
             Self::Wireless
         } else {
             Self::Usb
@@ -222,6 +223,10 @@ mod tests {
         );
         assert_eq!(
             ConnectionKind::from_serial("192.168.1.10:5555"),
+            ConnectionKind::Wireless
+        );
+        assert_eq!(
+            ConnectionKind::from_serial("adb-DEMO123-demo._adb-tls-connect._tcp"),
             ConnectionKind::Wireless
         );
         assert_eq!(

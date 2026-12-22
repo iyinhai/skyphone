@@ -1,3 +1,19 @@
+# Skyphone × StepX Neo｜真机试用成功
+
+**照相机先生（王崟海）** · [@iyinhai](https://github.com/iyinhai) · 2026 年 12 月 22 日
+
+我在 [qybaihe/skyphone](https://github.com/qybaihe/skyphone) 的基础上加了一个 macOS 启动脚本，实测手机为 **StepX Neo（PZ261A，Android 16）**。用 USB 连接时，我对手机说「返回桌面」，Skydive 让手机从设置页回到了桌面。换成 Wi-Fi 后，我验证了远程操作，拔掉线后也能继续投屏。
+
+| USB 语音控制 | 无线 ADB 操作 | 拔线后本地投屏 |
+| --- | --- | --- |
+| 手机麦克风，返回桌面成功 | 打开设置、Home 手势成功 | 474 × 1056，3 秒 37 帧 |
+
+**[阅读中文实测与配对步骤](https://github.com/iyinhai/skyphone/blob/main/docs/stepx-neo.md)** · [Mac 启动脚本](https://github.com/iyinhai/skyphone/blob/main/scripts/skyphone-stepx.command) · [离线测试](https://github.com/iyinhai/skyphone/blob/main/tests/test_stepx_launcher.py)
+
+本分支还修正了无线 ADB 服务名的识别。实测使用上游 v0.3.0 CLI，拔线后未复测语音。下面保留上游的安装说明，使用本分支请先看上面的中文步骤。
+
+---
+
 <div align="center">
 
 [English](../../README.md) · **简体中文** · [日本語](README_ja.md) · [한국어](README_ko.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Русский](README_ru.md)
